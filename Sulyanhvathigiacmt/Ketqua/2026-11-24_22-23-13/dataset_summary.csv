@@ -1,0 +1,26 @@
+﻿# TỔNG KẾT THỰC NGHIỆM TRÊN TẬP DỮ LIỆU 9 ẢNH
+format,count,size_mean_kb,size_std_kb,write_mean_ms,write_std_ms,read_mean_ms,read_std_ms,mse_mean,psnr_mean_db,edge_iou_mean,seg_iou_mean
+BMP,9,468.80,0.00,16.076,21.859,0.557,0.107,35.308772,28.73,0.9778,0.9870
+PNG,9,35.31,91.61,18.421,24.641,0.826,0.765,35.308772,28.73,0.9778,0.9870
+JPEG,9,41.34,33.74,16.107,21.901,0.985,0.311,367.708590,31.38,0.9514,0.9737
+
+# BÁO CÁO PHÂN TÍCH KHÁCH QUAN
+=== BÁO CÁO PHÂN TÍCH SO SÁNH KHÁCH QUAN (9 ẢNH THỰC NGHIỆM) ===
+# 1. Về Dung lượng Lưu trữ (Storage):
+#    - JPEG đạt hiệu quả nén cao nhất: tiết kiệm trung bình 91.2% dung lượng so với BMP và -17.1% so với PNG.
+#    - PNG nén không mất thông tin (lossless), tiết kiệm trung bình 92.5% so với BMP gốc không nén.
+#    - BMP có dung lượng lớn nhất do cấu trúc dữ liệu raster nguyên bản (trung bình 468.8 KB/ảnh).
+# 
+# 2. Về Tốc độ Đọc / Ghi (I/O Performance):
+#    - Ghi nhanh nhất: BMP (trung bình 16.08 ms).
+#    - Đọc nhanh nhất: BMP (trung bình 0.56 ms).
+#    - PNG tiêu tốn nhiều CPU hơn do thuật toán nén/giải nén Deflate (thời gian ghi: 18.42 ms).
+# 
+# 3. Về Độ Bảo toàn Chất lượng & Thông tin Thị giác (Fidelity & Computer Vision):
+#    - BMP & PNG: Bảo toàn chất lượng hoàn hảo (Lossless, PSNR = ∞, IoU biên = 1.0, IoU phân đoạn = 1.0).
+#    - JPEG: PSNR trung bình đạt 31.38 dB; IoU biên đạt 0.9514; IoU phân đoạn đạt 0.9737.
+#    - Đánh giá: JPEG giữ được 95.1% thông tin viền cạnh và 97.4% phân đoạn Otsu, rất phù hợp cho tác vụ lưu trữ/truyền tải dữ liệu thị giác thông thường.
+# 
+# 4. Kết luận Ứng dụng Thực tiễn:
+#    - Lưu trữ / Web / Deep Learning Training: Khuyên dùng JPEG để tối ưu dung lượng và băng thông mà không làm giảm đáng kể độ chính xác.
+#    - Xử lý ảnh y tế / Đo lường cơ khí / Nhận diện chi tiết siêu nhỏ: Khuyên dùng PNG để đảm bảo không mất mát thông tin (Lossless).

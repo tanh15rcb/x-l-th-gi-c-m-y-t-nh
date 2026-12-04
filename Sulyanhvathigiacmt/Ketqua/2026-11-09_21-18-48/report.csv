@@ -1,0 +1,5 @@
+﻿format,file,size_bytes,write_ms,read_ms,mse,psnr_db,edge_iou,segmentation_iou,segmentation_threshold
+BMP,converted_bmp.bmp,2888118,2.3463,5.1328,0.0,inf,1.0,1.0,151
+PNG,converted_png.png,743460,72.2608,23.3489,0.0,inf,1.0,1.0,151
+JPEG,converted_jpeg.jpg,112874,2.9998,5.7308,0.410997,51.992412,0.904459,0.997382,151
+SVG (PNG nhúng),converted_svg.svg,991439,85.758,33.8313,0.0,inf,1.0,1.0,151

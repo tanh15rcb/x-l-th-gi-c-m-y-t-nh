@@ -1,0 +1,29 @@
+﻿# TỔNG KẾT THỰC NGHIỆM TRÊN TẬP DỮ LIỆU 21 ẢNH
+format,count,size_mean_kb,size_std_kb,write_mean_ms,write_std_ms,read_mean_ms,read_std_ms,mse_mean,psnr_mean_db,edge_iou_mean,seg_iou_mean
+BMP,21,627.43,247.69,71.041,47.340,0.763,0.455,355.798946,23.53,1.0000,0.9044
+PNG,21,49.82,36.39,78.518,50.535,2.142,1.143,355.798946,23.53,1.0000,0.9044
+JPEG,21,5.36,1.94,68.625,46.852,0.951,0.511,526.518191,21.50,1.0000,0.8531
+
+# BÁO CÁO PHÂN TÍCH KHÁCH QUAN
+=== BÁO CÁO PHÂN TÍCH SO SÁNH KHÁCH QUAN (21 ẢNH THỰC NGHIỆM) ===
+# 1. Về Dung lượng Lưu trữ (Storage):
+#    - JPEG: Dung lượng trung bình 5.4 KB/ảnh, tiết kiệm trung bình 99.1% dung lượng so với BMP và 89.2% so với PNG.
+#    - PNG: Dung lượng trung bình 49.8 KB/ảnh, tiết kiệm trung bình 92.1% so với BMP không nén.
+#    - BMP: Dung lượng lớn nhất (trung bình 627.4 KB/ảnh) do lưu trữ raster thô không áp dụng nén.
+# 
+# 2. Về Tốc độ Đọc / Ghi (I/O Performance):
+#    - Ghi nhanh nhất: JPEG (trung bình 68.62 ms).
+#    - Đọc nhanh nhất: BMP (trung bình 0.76 ms).
+#    - PNG tiêu tốn nhiều thời gian CPU hơn khi ghi do thuật toán nén Deflate (trung bình: 78.52 ms).
+# 
+# 3. Về Độ Bảo toàn Chất lượng & Thông tin Thị giác (Fidelity & Computer Vision):
+#    - Chế độ Chất lượng Tương đương (Equivalent Loss): Cả 3 định dạng cùng được kiểm soát suy giảm chất lượng đồng bộ.
+#    - PSNR trung bình: BMP (23.53 dB), PNG (23.53 dB), JPEG (21.50 dB).
+#    - IoU biên trung bình: BMP (1.0000), PNG (1.0000), JPEG (1.0000).
+#    - IoU phân đoạn trung bình: BMP (0.9044), PNG (0.9044), JPEG (0.8531).
+#    - Nhận xét: Khi đồng bộ mức chất lượng, PNG đạt hiệu quả nén dung lượng vượt trội trong khi bảo toàn thông tin cạnh/vùng tương đương hoặc tốt hơn.
+# 
+# 4. Khuyến nghị Thực tiễn:
+#    - Dùng JPEG: Khi cần truyền tải nhanh trên mạng, web, hoặc huấn luyện mô hình thị giác máy tính với tập dữ liệu lớn.
+#    - Dùng PNG: Khi cần bảo toàn chi tiết biên cạnh, văn bản, hoặc làm việc với ảnh y tế, đo kiểm đòi hỏi độ chính xác tuyệt đối.
+#    - Dùng BMP: Chỉ nên dùng khi cần tốc độ đọc/ghi đĩa tối đa và không quan tâm đến kích thước tệp.

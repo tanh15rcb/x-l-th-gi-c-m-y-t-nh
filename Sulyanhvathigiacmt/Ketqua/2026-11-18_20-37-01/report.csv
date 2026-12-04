@@ -1,0 +1,8 @@
+﻿format,file,size_bytes,write_ms,write_std_ms,read_ms,read_std_ms,mse,psnr_db,edge_iou,segmentation_iou,segmentation_threshold,edge_threshold
+BMP,converted_bmp.bmp,1998054,2.0995,0.2833,2.7891,0.5248,0.0,inf,1.0,1.0,107,60
+PNG,converted_png.png,1451720,56.5083,4.2175,20.4062,0.517,0.0,inf,1.0,1.0,107,60
+JPEG,converted_jpeg.jpg,317837,3.2983,0.0496,5.5007,0.3646,4.234013,41.863282,0.92373,0.988815,107,60
+SVG (PNG nhúng),converted_svg.svg,1935787,64.1833,1.7747,37.6063,2.8868,0.0,inf,1.0,1.0,107,60
+
+# Nhận xét tự động
+# Dung lượng nhỏ nhất: JPEG (317,837 byte). | Ghi nhanh nhất: BMP (2.10 ms). | Đọc nhanh nhất: BMP (2.79 ms). | Lossless (PSNR = ∞): BMP, PNG, SVG (PNG nhúng). | PSNR cao nhất (lossy): JPEG (41.863282 dB). | Lưu ý: SVG nhúng PNG base64 nên kích thước lớn hơn PNG ~33%; không phải định dạng tối ưu cho ảnh raster.
